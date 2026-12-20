@@ -102,18 +102,18 @@ The following features are finished but have not been uploaded yet. They will be
     - Fur Armor
     - Iron Armor
     - Frost Armor
-
-## In Development
-- [ ] **Expanded and More Diverse Map**
+- [x] **Expanded and More Diverse Map**
   - Larger world with more environmental variety
   - Small Village with 5–6 Houses, including a dedicated Merchant Area
+  - 
+## In Development
+- [ ] **NPCs**
+  - Merchants, Companions, Quest Givers, and more
+  - Helpful interactions to make the world feel more alive
 
 ## Ideas for Future Development
 
 ### World and Atmosphere
-- [ ] **NPCs**
-  - Merchants, Companions, Quest Givers, and more
-  - Helpful interactions to make the world feel more alive
 - [ ] **Peaceful Wildlife**
   - Cats, Dogs, Rabbits, Deer, and more
 - [ ] **Time of Day**
