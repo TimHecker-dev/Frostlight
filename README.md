@@ -1,4 +1,4 @@
-# Frostlicht – Cozy Snow Adventure (Prototype)
+# Frostlight – Cozy Snow Adventure (Prototype)
 
 A small 2D top-down game built with Godot 4. Explore a snowy forest at dusk, fight Frost Blobs and Snow Wraiths, and upgrade your **health, attack, and defense** through a skill tree. The campfire is your safe haven where you can recover.
 
@@ -76,7 +76,7 @@ All images in `art/` are placeholders generated programmatically by `tools/make_
 
 You can replace any image with your own pixel art, as long as you keep the same filename. For characters and trees, the ground contact point should be at the bottom edge of the image. `player.png` is a sprite strip containing three frames (front, back, and side), each measuring 24 × 32 pixels.
 
--# ❄️ Frostlicht – Development Roadmap
+# ❄️ Frostlight – Development Roadmap
 
 ## Completed
 - [x] Character
