@@ -196,10 +196,91 @@ mit 6 (Sprint). Alle Bilder sind 24 x 32 Pixel groß und stehen auf derselben Gr
 (Waffe beim Schlagen), `art/skins/` (Avatar-Looks der drei Rüstungen), `art/world/` (Häuser, Dorf-Props, Natur, Lager, Ruinen, Eissee, Bodenbilder; erzeugt von `tools/make_world_art.py`), `chest.png` und `chest_frost.png` (je zwei Bilder: zu, offen). `boss.png` mit drei Posen
 (stehen, Pranke erhoben, brüllen), `enemy_hedgehog.png` mit zwei (normal, eingerollt).
 
-## Ideen für die nächsten Schritte
+# ❄️ Frostlicht – Development Roadmap
 
-Speere, Spielstand speichern, weitere Gebiete und Bosse
-(neue Musik: in `tools/make_audio.py` einfach neue Akkorde und Melodie eintragen), Tag-Nacht-Wechsel, Wetter-Ereignisse.
+## Completed
+- [x] Character
+- [x] Sprinting
+- [x] Enemies
+- [x] Combat System
+- [x] Skill System
+- [x] Boss Fight
+- [x] Music and Sound Effects
+- [x] Main Menu with Settings
+
+## Ready for Release – v0.2
+The following features are finished but have not been uploaded yet. They will be included in a future release once more content is ready.
+
+- [x] Dash Ability
+- [x] Improved Sprint Animation (including Footprints)
+- [x] **Items and Equipment**
+  - **Weapons:**
+    - Swords: Blunt Blade / Rusty Sword, Iron Sword, Frost Sword
+    - Axes: Blunt Axe / Rusty Axe, Iron Axe, Frost Axe
+    - Spears: Wooden Spear, Iron Spear, Frost Spear
+  - **Armor:**
+    - Fur Armor
+    - Iron Armor
+    - Frost Armor
+- [x] **Expanded and More Diverse Map**
+  - Larger world with more environmental variety
+  - Small Village with 5–6 Houses, including a dedicated Merchant Area
+    
+## In Development
+- [ ] **NPCs**
+  - Merchants, Companions, Quest Givers, and more
+  - Helpful interactions to make the world feel more alive
+
+## Ideas for Future Development
+
+### World and Atmosphere
+- [ ] **Peaceful Wildlife**
+  - Cats, Dogs, Rabbits, Deer, and more
+- [ ] **Time of Day**
+  - Morning, Noon, and Evening
+  - No nighttime to preserve the cozy atmosphere
+- [ ] **Dynamic Weather**
+  - No Snowfall
+  - Light Snowfall
+  - Heavy Snowfall
+  - Possibly Blizzards
+- [ ] Minimap (Maybe?)
+
+### Gameplay and Content
+- [ ] **Additional Enemy Types**
+  - More monsters, especially for late-game content
+  - Ideas: Trolls, Gnomes, and more
+- [ ] **Enemy Loot**
+  - Enemies can drop items such as meat
+  - Food can be consumed to restore health
+- [ ] **Food and Healing System**
+  - Additional food sources, such as crops from fields
+  - Food will become an important source of healing
+  - Remove the current campfire-based healing system
+- [ ] **Official Game Ending**
+  - Establish a clear main objective for the player
+  - Expand the game beyond the current boss fight to provide a longer experience
+
+### Audio and Extras
+- [ ] **More Atmospheric Music**
+  - More musical variety and different tracks for different areas and situations
+- [ ] Easter Eggs
+
+### Technical and Quality of Life
+- [ ] **English Translation**
+  - Full English localization
+  - Language can be changed in the game settings
+- [ ] **Full Title Screen**
+  - New Game
+  - Continue / Load Game
+  - Settings
+  - Credits
+  - Quit Game
+- [ ] Mod Support
+
+---
+
+*This roadmap is subject to change as development progresses.*
 
 ## Lizenzen
 
