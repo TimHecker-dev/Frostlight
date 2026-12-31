@@ -1,200 +1,236 @@
-# Frostlicht – gemütliches Schnee-Abenteuer (Prototyp)
 
-Ein kleines Top-Down-2D-Spiel für Godot 4. Du wanderst in der Dämmerung durch einen verschneiten Wald, kämpfst gegen
-fünf Arten von Frostgegnern und verbesserst **Leben, Angriff und Verteidigung** im Fähigkeitenbaum. Am Lagerfeuer bist du
-sicher. Im Norden wartet die **Frosthöhle** mit einem Boss: dem **Winterschläfer**.
+# Frostlight – Cozy Snow Adventure (Prototype)
 
-## Starten
+A small top-down 2D game built with Godot 4. Explore a snowy forest at dusk, fight five different types of frost enemies, and upgrade your **health, attack, and defense** through the skill tree. The campfire is your safe haven. Far to the north lies the **Frost Cave**, home to a boss known as the **Winter Sleeper**.
 
-1. **Godot 4.7** (Standard-Version, nicht „.NET") von godotengine.org laden. Getestet mit 4.7.2.
-2. Godot starten → **Importieren** → die Datei `project.godot` auswählen.
-3. **F5** drücken (oder oben rechts auf ▶). Beim ersten Öffnen importiert Godot kurz Bilder und Klänge.
+## Getting Started
 
-## Steuerung
+1. Download **Godot 4.7** (standard version, not .NET) from godotengine.org. Tested with version 4.7.2.
+2. Open Godot → **Import** → select the `project.godot` file.
+3. Press **F5** (or click the ▶ button in the top-right corner). On the first launch, Godot will briefly import images and audio files.
 
-| Aktion | Taste |
+## Controls
+
+| Action | Key |
 |---|---|
-| Laufen | WASD oder Pfeiltasten (Controller ist eingebaut, aber noch ungetestet) |
-| **Sprinten** | **Shift** halten (Controller: rechte Schultertaste / Stick drücken) |
-| **Ausweichen (Dash)** | **Strg**, **Q** oder **Rechtsklick** (Controller: linke Schultertaste) |
-| Zuschlagen | Leertaste, J oder Linksklick (mit der Maus zielst du) |
-| Benutzen (Höhle betreten, Truhe öffnen) | **E** (Controller: B) |
-| **Inventar** | **I** (Controller: Select) |
-| Fähigkeitenbaum | K |
-| Pause (mit Lautstärke-Reglern) | Esc oder P |
-| Vollbild | F11 |
-| Test: sofort eine Stufe aufsteigen | F9 |
-| Test: direkt in die Frosthöhle | F10 |
+| Move | WASD or Arrow Keys (controller support is implemented but not yet tested) |
+| **Sprint** | Hold **Shift** (Controller: Right Shoulder Button / Stick Click) |
+| **Dash / Dodge** | **Ctrl**, **Q**, or **Right Mouse Button** (Controller: Left Shoulder Button) |
+| Attack | Space, J, or Left Mouse Button (aim with the mouse) |
+| Interact (enter caves, open chests) | **E** (Controller: B) |
+| **Inventory** | **I** (Controller: Select) |
+| Skill Tree | K |
+| Pause (with volume controls) | Esc or P |
+| Fullscreen | F11 |
+| Test: Instantly level up | F9 |
+| Test: Teleport directly to the Frost Cave | F10 |
 
-## Spielprinzip
+## Gameplay
 
-- Besiegte Gegner geben Erfahrung. Jede neue **Stufe** gibt 1 **Fähigkeitspunkt** und heilt dich voll.
-- Im Fähigkeitenbaum (K) hat jeder Ast vier Stufen: Lebenskraft, Schlagkraft, Standfestigkeit.
-  „Zurücksetzen" gibt alle Punkte kostenlos zurück. **Verteidigung** zieht von jedem Treffer flach Schaden ab.
-- **Sprint und Ausdauer:** Sprinten ist 65 % schneller, kostet aber Ausdauer (der türkise Balken unter dem Leben,
-  ca. 3 Sekunden am Stück). Sie erholt sich von selbst. Wirst du völlig außer Puste, geht es erst weiter, wenn
-  wieder ein Drittel da ist (Balken wird orange). Zuschlagen bricht den Sprint ab.
-  Beim Sprinten rennt die Figur richtig: vorgeneigt, Arme angewinkelt und der Schal weht nach hinten. Gehen hat einen ruhigeren Zyklus.
-  Die Bilder wechseln nach zurückgelegter Strecke (die Füße rutschen nicht), Fußspuren und Schrittgeräusche kommen genau beim Aufsetzen.
-- **Ausweich-Dash:** Ein kurzer, schneller Schritt (ca. 68 Pixel) in die Richtung, in die du gerade läufst, also seitwärts, wenn du
-  seitwärts hältst. Ohne Richtung geht es kurz nach hinten. Dabei bist du unverwundbar (ein Treffer geht mit „Ausgewichen!" ins
-  Leere), kommst durch Gegner hindurch und brichst einen laufenden Schlag ab. Er kostet keine Ausdauer, hat aber 0,65 Sekunden
-  Pause. Die kleine blaue Leiste unter der Ausdauer zeigt, wann er wieder bereit ist. Drückst du kurz davor, wird der Dash vorgemerkt.
-- Am **Lagerfeuer** heilst du dich, und Gegner trauen sich nicht in den Feuerschein.
-- Wirst du erschöpft, wachst du am Lagerfeuer wieder auf (kein Fortschrittsverlust).
+- Defeated enemies grant experience. Every new **level** awards 1 **skill point** and fully restores your health.
+- The skill tree (K) has four upgrade levels for each branch: Vitality, Attack Power, and Toughness. The **Reset** option refunds all skill points for free. **Defense** reduces incoming damage by a flat amount.
+- **Sprint and Stamina:** Sprinting makes you 65% faster but consumes stamina (the turquoise bar below your health, lasting approximately 3 seconds of continuous sprinting). Stamina regenerates automatically. If you run completely out of stamina, you cannot sprint again until at least one-third has regenerated (the bar turns orange). Attacking cancels your sprint.
+  - The character uses a proper running animation while sprinting: leaning forward, arms bent, and the scarf flowing backwards. Walking has a calmer animation cycle.
+  - Animation frames change based on the distance traveled, preventing foot sliding. Footprints and footstep sounds are synchronized with each foot landing.
+- **Dash / Dodge:** A short, quick movement (approximately 68 pixels) in your current movement direction. This also works sideways. If no direction is held, the character briefly dashes backwards.
+  - You are invulnerable during the dash, allowing you to avoid incoming attacks ("Dodged!").
+  - You can pass through enemies and cancel an ongoing attack.
+  - Dashing does not consume stamina but has a 0.65-second cooldown.
+  - The small blue bar below the stamina bar indicates when the dash is ready again. Pressing the dash button shortly before the cooldown ends queues the next dash.
+- The **campfire** restores your health, and enemies will not enter its light.
+- If you are exhausted, you respawn at the campfire without losing any progress.
 
-### Die Karte: Orte, Wege und das Dorf
+### The Map: Locations, Paths and the Village
 
-Die Welt ist **3600 x 2520 Pixel** groß (gut fünfmal so viel Fläche wie die erste Karte) und hat verschiedene Gebiete. Die Wege sind als festgetretener
-Schnee sichtbar, an den Hauptwegen stehen Laternen, und Wegweiser nennen die Ziele. Alle Orte sind zu Fuß erreichbar.
+The world measures **3600 x 2520 pixels** (more than five times the area of the original map) and contains several different regions. Paths are marked by packed snow, lanterns illuminate the main routes, and signposts indicate destinations. All locations are accessible on foot.
 
-| Ort | Wo | Was es dort gibt |
+| Location | Direction | Features |
 |---|---|---|
-| **Lagerfeuer** (Start) | Mitte | heilt, Gegner meiden es; Wegweiser in alle Richtungen, Wege in vier Richtungen |
-| **Frosthöhle** | Norden, langer Höhlenweg | Boss; entlang des Wegs die **Frostzone** mit leuchtenden Eiskristallen und toten Bäumen |
-| **Dorf Birkenfeld** | Osten, Dorfweg | sechs Holzhäuser (darunter das **Händler-Haus** mit Markise und Münzschild, eine Scheune), gepflasterter Platz mit **Dorffeuer** (heilt), Brunnen, Marktstand, Bänke, Schneemänner, Laternen, drei **Felder** (Kohl, Kürbis, Möhren) mit Zaun und Vogelscheuche |
-| **Eissee** | Nordosten, Seeweg vom Dorf | man kann über das Eis laufen; Fischerhütte, Eislöcher, Schilf, Bank |
-| **Jägerlager** | Westen, Lagerweg | Zelte, eigenes Feuer (heilt), Trockengestell, Truhe |
-| **Alte Ruinen** | Südwesten, Ruinenweg | Kreis aus leuchtenden Stehsteinen, Runenstein, zerfallener Bogen am Eingang, Truhe |
-| **Teich** | Nordwesten | kleiner zugefrorener Teich mit Bank |
-| **Birkenhain** | Südosten, Hainweg | Wald aus Birken, Beerensträucher, Truhe |
-| **Schneefeld** | Süden, Feldweg | offene Fläche mit wenig Bäumen und Schneemännern |
+| **Campfire** (Starting Area) | Center | Healing, enemies avoid the area, signposts in all directions, paths leading in four directions |
+| **Frost Cave** | North, along the long cave path | Boss encounter; the path leads through the **Frost Zone**, featuring glowing ice crystals and dead trees |
+| **Birkenfeld Village** | East, along the village path | Six wooden houses (including the **Merchant House** with an awning and coin sign, as well as a barn), paved village square with a **Village Campfire** (healing), well, market stall, benches, snowmen, lanterns, and three **fields** (cabbage, pumpkin, carrots) with fences and a scarecrow |
+| **Frozen Lake** | Northeast, along the lake path from the village | Walk across the ice; fishing hut, ice fishing holes, reeds, bench |
+| **Hunter's Camp** | West, along the camp path | Tents, campfire (healing), drying rack, chest |
+| **Ancient Ruins** | Southwest, along the ruins path | Circle of glowing standing stones, rune stone, crumbling arch at the entrance, chest |
+| **Pond** | Northwest | Small frozen pond with a bench |
+| **Birch Grove** | Southeast, along the grove path | Birch forest, berry bushes, chest |
+| **Snowfield** | South, along the field path | Open area with few trees and several snowmen |
 
-Dazwischen ist Wald, der nicht überall gleich dicht ist: offene Flächen, lichter Wald und dichtes Dickicht, dazu Kiefern, Birken und tote Bäume, Büsche
-(auch mit Beeren), Felsen, Findlinge, Baumstämme, Stümpfe, Pilze und Blumen. Die Welt ist bei jedem Start gleich.
+The areas between these locations contain forests of varying density: open spaces, sparse woodland, and dense thickets. The environment also features pine trees, birch trees, dead trees, bushes (including berry bushes), rocks, boulders, logs, tree stumps, mushrooms, and flowers. The world layout remains the same every time you start the game.
 
-- **Schutzzonen:** Im Dorf (der ganze Ort samt Feldern) und im Jägerlager greifen Gegner nicht an und werden hinausgedrängt. Dort tauchen auch keine neuen auf.
-- **Felder und später Essen:** Jede Feldpflanze steht in der Gruppe `crops` (Meta `crop` = Kohl, Kürbis oder Möhre), daran lässt sich später das Ernten anknüpfen.
-- **Truhen:** fünf Stück an verschiedenen Orten (nah am Start, im Jägerlager, in den Ruinen, am Eissee, im Birkenhain).
-- **Orte verschieben oder ergänzen:** alles steht als Tabellen in `scripts/world_layout.gd` (Orte, Wege, Dorfhäuser, Props mit Position, Felder, Wegweiser, Truhen).
+- **Safe Zones:** Enemies will not attack inside the village (including all fields) or the Hunter's Camp. They are also pushed out of these areas, and no new enemies will spawn there.
+- **Fields and Future Food System:** Every crop plant belongs to the `crops` group (with the `crop` metadata identifying cabbage, pumpkin, or carrot). This provides a foundation for a future harvesting system.
+- **Chests:** Five chests are placed throughout the world: near the starting area, in the Hunter's Camp, in the Ancient Ruins, at the Frozen Lake, and in the Birch Grove.
+- **Editing or Adding Locations:** Everything is defined in tables inside `scripts/world_layout.gd` (locations, paths, village houses, props and their positions, fields, signposts, and chests).
 
-### Items, Waffen und Rüstung
+### Items, Weapons and Armor
 
-Mit **I** öffnest du das **Inventar**: links siehst du, was du trägst, und deine Werte, in der Mitte alle Items als Sammlung
-(noch nicht gefundene als Silhouette), rechts die Details. Klick oder Enter legt ein Item an, eine Rüstung ziehst du mit demselben Klick wieder aus.
-Jedes Item gibt es nur einmal. Du trägst **eine Waffe** und **eine Rüstung**. Die Waffe gibt Schaden **zusätzlich** zu deinen Angriffs-Fähigkeiten,
-die Rüstung Verteidigung zusätzlich zu den Fähigkeiten. Beim Schlagen siehst du die Waffe schwingen, jede Waffe bestimmt Reichweite, Winkel und Tempo des Schlags.
+Press **I** to open the **Inventory**. On the left, you can see your equipped items and character stats. The center displays all available items as a collection (undiscovered items appear as silhouettes), while the right side shows item details. Click or press Enter to equip an item. Armor can be unequipped by clicking it again.
 
-Drei Waffenarten mit eigenem Gefühl: Das **Schwert** ist am schnellsten, macht aber etwas weniger Schaden. Die **Axt** schlägt etwas langsamer, mit
-besonders breitem Bogen und mehr Schaden. Der **Hammer** ist am langsamsten, macht aber den meisten Schaden pro Treffer und hat die meiste Wucht
-(Bildschirmwackeln, kurzer Stillstand, Staub am Boden). Auf die Sekunde gerechnet liegen alle drei dicht beieinander, schwere Waffen sind also
-nicht einfach besser, nur anders. Beim Hammer und der Axt dauert es etwas, bis der Schlag trifft.
+Each item can only be obtained once. You can equip **one weapon** and **one armor piece** at a time. Weapons provide additional damage on top of your attack skill upgrades, while armor adds defense on top of your skill tree bonuses.
 
-| Item | Stufe | Schaden / Verteidigung | Tempo | Woher |
+When attacking, you can see your weapon swing. Each weapon determines its own attack range, angle, and speed.
+
+There are three weapon types, each with a distinct playstyle:
+
+- The **Sword** is the fastest weapon but deals slightly less damage.
+- The **Axe** is somewhat slower, but has a particularly wide swing arc and deals more damage.
+- The **Hammer** is the slowest weapon but deals the most damage per hit and has the greatest impact (screen shake, a brief hit-stop effect, and dust particles on the ground).
+
+All three weapons have similar damage output over time, meaning heavier weapons are not simply better — they just play differently. The Axe and Hammer also have a slight delay before their attacks connect.
+
+| Item | Tier | Damage / Defense | Speed | Source |
 |---|---|---|---|---|
-| Rostiges Schwert | Einfach | +0 (das Startschwert) | schnell | von Anfang an |
-| Eisenschwert | Eisen | +4 | schnell | Truhe im Wald, Beute ab Stufe 3 |
-| Frostschwert | Frost | +8, Reichweite 28, Eisfunken | schnell | Frosthöhle |
-| Eisenaxt | Eisen | +8, Bogen 170 Grad | mittel | Truhe im Wald, Beute ab Stufe 3 |
-| Frostaxt | Frost | +14, Bogen 180 Grad | mittel | Frosthöhle |
-| Eisenhammer | Eisen | +20, Bogen 120 Grad | langsam | Truhe im Wald, Beute ab Stufe 5 |
-| Frosthammer | Frost | +28, Bogen 130 Grad | langsam | Frosthöhle |
-| Pelzrüstung | Einfach | Verteidigung +1 | | Truhe im Wald, Beute |
-| Eisenrüstung | Eisen | Verteidigung +2 | | Truhe im Wald, Beute ab Stufe 4 |
-| Frostrüstung | Frost | Verteidigung +4 | | Frosthöhle |
+| Rusty Sword | Basic | +0 (starting weapon) | Fast | Available from the beginning |
+| Iron Sword | Iron | +4 | Fast | Forest chest, enemy drops from level 3 |
+| Frost Sword | Frost | +8, range 28, ice sparks | Fast | Frost Cave |
+| Iron Axe | Iron | +8, 170-degree arc | Medium | Forest chest, enemy drops from level 3 |
+| Frost Axe | Frost | +14, 180-degree arc | Medium | Frost Cave |
+| Iron Hammer | Iron | +20, 120-degree arc | Slow | Forest chest, enemy drops from level 5 |
+| Frost Hammer | Frost | +28, 130-degree arc | Slow | Frost Cave |
+| Fur Armor | Basic | Defense +1 | | Forest chest, enemy drops |
+| Iron Armor | Iron | Defense +2 | | Forest chest, enemy drops from level 4 |
+| Frost Armor | Frost | Defense +4 | | Frost Cave |
 
-**Der Avatar trägt die Rüstung:** Es gibt vier Looks. Ohne Rüstung siehst du den Standard-Look (rote Mütze, oranger Schal, blauer Mantel). Die
-Pelzrüstung macht daraus einen Fellmantel mit Fellmütze, die Eisenrüstung eine Stahlrüstung mit Helm und rotem Busch, die Frostrüstung einen
-Eis-Look mit Kristallen. Der Look wechselt sofort beim Anlegen (Stehen, Gehen, Sprinten und Dash sehen jeweils passend aus).
+**The avatar visually wears the equipped armor:** There are four different character appearances. Without armor, you see the default look (red hat, orange scarf, blue coat). Fur Armor changes the appearance to a fur coat and fur hat. Iron Armor gives the character steel armor with a helmet and red plume. Frost Armor features an icy appearance with crystals.
 
-- **Beute von Gegnern:** Besiegte Gegner lassen mit etwas Glück ein Item fallen (Fuchs, Igel und Schneemann etwas öfter als Blobs).
-  Wer lange Pech hat, bekommt eine kleine Chance-Hilfe. Besessenes fällt nie noch einmal, Frost-Items fallen nie. Einfach drüberlaufen zum Aufheben.
-  Liegengebliebene Beute verschwindet, wenn du das Gebiet verlässt.
-- **Truhen im Wald:** fünf Stück, mit **E** öffnen. Einmal geöffnet, bleiben sie offen. Wer den Inhalt schon hat, bekommt stattdessen ein paar Erfahrungspunkte.
-- **Frosthöhle:** Sobald der Winterschläfer besiegt ist, tauchen kurz darauf vier Eistruhen auf (Frostschwert, Frostaxt, Frosthammer, Frostrüstung).
+The appearance changes immediately when equipping armor. Standing, walking, sprinting, and dashing animations all adapt to the equipped armor.
 
-### Die Gegner
+- **Enemy Drops:** Defeated enemies have a chance to drop an item (Foxes, Hedgehogs, and Snowmen have slightly higher drop rates than Blobs).
+  - A small pity system increases the drop chance if you have been unlucky for a long time.
+  - Items you already own cannot drop again. Frost-tier items never drop from enemies.
+  - Simply walk over an item to pick it up.
+  - Dropped items disappear when you leave the area.
+- **Forest Chests:** Five chests are scattered throughout the world. Press **E** to open them. Once opened, they remain open. If you already own the item inside, you receive a small amount of experience instead.
+- **Frost Cave:** Once the Winter Sleeper is defeated, four ice chests appear shortly afterwards (containing the Frost Sword, Frost Axe, Frost Hammer, and Frost Armor).
 
-Alle holen vor dem Angriff aus (gelbes „!"), und sie werden mit deiner Stufe stärker. Neue Arten tauchen nach und nach auf:
+### Enemies
 
-| Gegner | ab Stufe | Verhalten | Tipp |
+All enemies prepare their attacks before striking (indicated by a yellow "!"). They also become stronger as your character levels up. New enemy types appear as you progress:
+
+| Enemy | Available From Level | Behavior | Tip |
 |---|---|---|---|
-| Frostblob | 1 | langsam, springt zu | gerade Angriffe, gut zu treffen |
-| Schneegeist | 1 | schnell und zerbrechlich | zuerst ausschalten |
-| Frostfuchs | 2 | umkreist dich, springt blitzschnell zu, huscht zurück | im Zurückhuschen treffen |
-| Eisigel | 3 | rollt sich ein und rast los | ausweichen, benommen trifft man ihn 60 % härter; im Ball nur 40 % Schaden |
-| Schneemann | 3 | wirft langsame Schneebälle, hält Abstand | Schneebälle **wegschlagen** oder ausweichen |
+| Frost Blob | 1 | Slow, jumps towards you | Straightforward attacks, easy to hit |
+| Snow Spirit | 1 | Fast and fragile | Take it out first |
+| Frost Fox | 2 | Circles around you, quickly lunges forward, then retreats | Attack while it retreats |
+| Ice Hedgehog | 3 | Curls up and charges at you | Dodge its charge. When stunned, it takes 60% more damage; while curled up, it only takes 40% damage |
+| Snowman | 3 | Throws slow snowballs and keeps its distance | **Deflect** snowballs with your attacks or dodge them |
 
-### Frosthöhle und Boss
+### Frost Cave and Boss
 
-Im Norden führt der lange Höhlenweg (Wegweiser am Lagerfeuer, ab Stufe 3 ein Hinweis) zum **Höhleneingang**. Mit **E** geht es hinein.
-Dort schläft **Der Winterschläfer**, ein riesiger Bär. Er wacht auf, wenn du ihm zu nahe kommst oder ihn angreifst.
+To the north, a long cave path leads to the **cave entrance** (indicated by a signpost near the campfire, with an additional hint available from level 3 onwards). Press **E** to enter.
 
-- **Pranken-Hieb:** roter Kegel vor ihm. Seitlich herausdashen oder -laufen, bevor er zuschlägt.
-- **Sprung:** roter Kreis am Boden. Dort landet er (in der Luft ist er unverwundbar, danach müde und verwundbar). Während er in der Luft ist, aus dem Kreis dashen.
-- **Eissplitter:** ein Ring aus Splittern. In die Lücken stellen, hindurchdashen oder hinter einer Kristallsäule in Deckung gehen.
-- **Unter der Hälfte seines Lebens wird er wütend:** schneller, kürzere Pausen, größere Splitter-Wellen, zwei Frostblobs kommen dazu.
-- Solange er kämpft, ist der Ausgang zugefroren. Stirbst du, wachst du am Lagerfeuer auf, der Boss ist beim nächsten Mal wieder ausgeruht.
-- **Belohnung:** Erfahrung, volle Heilung und **2 Fähigkeitspunkte**. Danach schläft er friedlich wieder ein.
+Inside sleeps **The Winter Sleeper**, a giant bear. It awakens when you get too close or attack it.
 
-## Klang und Musik
+- **Claw Swipe:** A red cone appears in front of the boss. Dash or move sideways out of the area before it strikes.
+- **Jump Attack:** A red circle appears on the ground, marking the landing area. The boss is invulnerable while airborne but becomes tired and vulnerable after landing. Dash out of the marked area while it is in the air.
+- **Ice Shards:** A ring of ice shards appears. Stand in the gaps, dash through them, or take cover behind a crystal pillar.
+- **Enraged Phase:** Below 50% health, the boss becomes enraged. It attacks faster, has shorter breaks between attacks, launches larger waves of ice shards, and summons two Frost Blobs.
+- While the boss is alive, the exit is frozen shut. If you die, you respawn at the campfire, and the boss is fully restored for your next attempt.
+- **Reward:** Experience, full health restoration, and **2 skill points**. After being defeated, the boss peacefully falls asleep again.
 
-Alles ist selbst synthetisiert (keine fremden Samples, keine Lizenzfragen) und liegt in `audio/`.
+## Sound and Music
 
-- **Musik im Wald** (`music_calm.ogg`, 1:56): F-Dur, 66 BPM, weiche Akkorde, gezupfte Harfe, Klangteppich, Spieluhr-Melodie in der
-  zweiten Runde und leises „Schnee-Funkeln". Dazu eine **Gefahr-Ebene** (`music_alert.ogg`), die leise einblendet, wenn Gegner hinter dir her sind.
-- **Boss-Musik** (`music_boss.ogg`, 1:23): D-Moll (die Moll-Variante von F-Dur), 92 BPM, Marimba-Antrieb und weiche Trommeln.
-  Wird der Boss wütend, kommt eine zusätzliche **Wut-Ebene** (`music_boss_rage.ogg`) dazu. Die Musik blendet beim Betreten
-  des Kampfes über und nach dem Sieg zurück.
-- **Ambiente:** Wind (am Lagerfeuer leiser) und räumliches Feuerknistern.
-- **Effekte:** Schritte, Sprint, Dash, Schläge, Items aufheben, Truhen, Anlegen, alle Gegner, der Boss (Brüllen, Hieb, Aufprall, Splitter), Level-up, Fähigkeiten,
-  Heilen, Tod, Sieg, Portal und alle Menütöne. Effekte von Gegnern kommen räumlich (links/rechts, leiser mit Abstand).
-- **Menü:** Bei Pause und im Fähigkeitenbaum klingen Musik und Wind gedämpft.
-- **Lautstärke:** Regler im Pause-Menü (Esc), werden gespeichert (`user://settings.cfg`). Feinabstimmung: Konstanten oben in `scripts/audio.gd`.
+All audio is procedurally synthesized (no third-party samples or licensing concerns) and stored in `audio/`.
 
-Neu erzeugen oder anpassen: `python3 tools/make_audio.py` (benötigt `pip install numpy soundfile`; einzeln: `music`, `boss`, `ambience`, `sfx`).
-Tonart, Tempo, Akkorde und Melodien stehen im Skript. Eine Melodienote, die nicht zum Akkord passt, bricht das Skript mit einer Meldung ab.
+- **Forest Music** (`music_calm.ogg`, 1:56): F major, 66 BPM, soft chords, plucked harp, atmospheric sound layers, a music-box melody in the second loop, and subtle sparkling snow effects.
+  - An additional **Danger Layer** (`music_alert.ogg`) fades in quietly when enemies are chasing you.
+- **Boss Music** (`music_boss.ogg`, 1:23): D minor (the minor equivalent of F major), 92 BPM, driven by marimba and soft drums.
+  - When the boss becomes enraged, an additional **Rage Layer** (`music_boss_rage.ogg`) is added.
+  - The music fades in when entering the fight and transitions back after victory.
+- **Ambient Sounds:** Wind (quieter near the campfire) and spatially positioned fire crackling.
+- **Sound Effects:** Footsteps, sprinting, dashing, attacks, item pickups, chests, equipping items, all enemy sounds, boss sounds (roaring, attacks, impacts, ice shards), level-ups, skills, healing, death, victory, portals, and all menu sounds.
+  - Enemy sound effects are spatially positioned (left/right) and become quieter with distance.
+- **Menus:** Music and wind are muted when opening the pause menu or skill tree.
+- **Volume Controls:** Sliders in the pause menu (Esc). Settings are saved in `user://settings.cfg`. Fine-tuning values can be found at the top of `scripts/audio.gd`.
 
-## Wo ändere ich was?
+To generate or modify audio files, run:
 
-| Datei | Inhalt |
+`python3 tools/make_audio.py`
+
+Requires `pip install numpy soundfile`. Individual options are also available: `music`, `boss`, `ambience`, and `sfx`.
+
+Musical keys, tempos, chords, and melodies are defined in the script. If a melody note does not fit its chord, the script will stop and display an error message.
+
+## Where to Change Things
+
+| File | Description |
 |---|---|
-| `scripts/game_state.gd` | Grundwerte, **Fähigkeitenbaum**, Erfahrungskurve, Tastenbelegung |
-| `scripts/player.gd` | Lauf- und **Sprint-Tempo, Ausdauer, Dash** (Weite, Dauer, Unverwundbarkeit, Pause), Schlagreichweite/-winkel/-dauer, **Animationstakt** (`WALK_CYCLE`, `RUN_CYCLE`: Pixel pro Zyklus, kleiner = schnelleres Beinwechseln) |
-| `scripts/enemy.gd` | Gegnerarten (`KINDS`: Leben, Schaden, Tempo, Aggro-Reichweite, Verhalten …) |
-| `scripts/world_layout.gd` | **Alle Orte, Wege, Dorf, Lager, Ruinen, See, Wegweiser und Truhen** als Tabellen, Kartengröße (`MAP_SIZE`) |
-| `scripts/world.gd` | Aufbau der Welt aus den Tabellen, Anzahl Bäume, Felsen und Büsche (`TREE_TARGET` ...), Waldverteilung, **welche Gegner ab welcher Stufe** (`KIND_TABLE`), Gegner-Nachschub |
-| `scripts/boss.gd` | **Boss**: Leben, Schaden, Warnzeiten, Splitterzahl, Wut-Phase (Konstanten oben) |
-| `scripts/arena.gd` | Frosthöhle: Größe, Kristallsäulen, Ablauf des Kampfes und der Belohnung |
-| `scripts/portal.gd`, `scripts/scenes.gd` | Durchgänge und Gebietswechsel mit Überblenden |
-| `scripts/projectile.gd` | Schneebälle und Eissplitter |
-| `scripts/campfire.gd` | Flammen, Heilung, Knistern |
-| `scripts/audio.gd` | **Sound-Manager**: Lautstärken, Musik-Ebenen, Boss-Musik, Menü-Dämpfung |
-| `scripts/snowfall.gd`, `shaders/*.gdshader` | Schnee, Vignette/Dunst, Polarlicht |
-| `scripts/ui.gd` | Oberfläche: HUD, Ausdauer, Boss-Leiste, Fähigkeitenbaum, Pause, Tod-Bildschirm |
-| `scripts/items.gd` | **Alle Items** (Werte, Namen, Beschreibung, Preis; Tempo, Bogen und Wucht der Waffen), Beute-Chancen (`DROP_CHANCE`, `DROP_POOL`) |
-| `scripts/inventory_ui.gd` | Das Inventar-Menü (Taste I) |
-| `scripts/pickup.gd`, `scripts/chest.gd` | Beute am Boden und Truhen |
-| `scenes/*.tscn` | Spieler, Gegner, Boss, Lagerfeuer, Portal, Geschoss, Wald (`main`) und Höhle (`arena`) |
+| `scripts/game_state.gd` | Base stats, **skill tree**, experience curve, key bindings |
+| `scripts/player.gd` | Movement and **sprint speed, stamina, dash** (distance, duration, invulnerability, cooldown), attack range/angle/duration, **animation timing** (`WALK_CYCLE`, `RUN_CYCLE`: pixels per cycle; lower values mean faster leg movement) |
+| `scripts/enemy.gd` | Enemy types (`KINDS`: health, damage, speed, aggro range, behavior, etc.) |
+| `scripts/world_layout.gd` | **All locations, paths, village, camps, ruins, lake, signposts, and chests** as tables, map size (`MAP_SIZE`) |
+| `scripts/world.gd` | Builds the world from the tables, number of trees, rocks, and bushes (`TREE_TARGET`, etc.), forest distribution, **enemy types available at each level** (`KIND_TABLE`), enemy respawning |
+| `scripts/boss.gd` | **Boss:** health, damage, warning times, number of ice shards, enraged phase (constants at the top) |
+| `scripts/arena.gd` | Frost Cave: size, crystal pillars, fight sequence, and rewards |
+| `scripts/portal.gd`, `scripts/scenes.gd` | Portals and area transitions with fade effects |
+| `scripts/projectile.gd` | Snowballs and ice shards |
+| `scripts/campfire.gd` | Flames, healing, crackling sounds |
+| `scripts/audio.gd` | **Audio manager:** volume levels, music layers, boss music, menu audio ducking |
+| `scripts/snowfall.gd`, `shaders/*.gdshader` | Snow, vignette/fog, aurora |
+| `scripts/ui.gd` | Interface: HUD, stamina, boss health bar, skill tree, pause menu, death screen |
+| `scripts/items.gd` | **All items** (stats, names, descriptions, prices; weapon speed, arc, and impact), drop chances (`DROP_CHANCE`, `DROP_POOL`) |
+| `scripts/inventory_ui.gd` | Inventory menu (I key) |
+| `scripts/pickup.gd`, `scripts/chest.gd` | Ground loot and chests |
+| `scenes/*.tscn` | Player, enemies, boss, campfire, portal, projectile, forest (`main`), and cave (`arena`) |
 
-Eine neue Gegnerart: Eintrag in `KINDS` (`scripts/enemy.gd`) ergänzen, ein Bild unter `art/` ablegen, in `KIND_TABLE` (`scripts/world.gd`) einplanen.
-Ein neues Item: Eintrag in `DEFS` (`scripts/items.gd`), Symbol `art/items/<id>.png` (16 x 16) und bei Waffen ein Bild `art/weapons/…` (Klinge nach oben, Griff unten).
-Bei einer neuen Rüstung kommen drei Bildtabellen `art/skins/<id>_idle.png`, `_walk.png` und `_run.png` dazu (gleiche Aufteilung wie beim Standard-Look),
-dann trägt der Avatar sie automatisch. Waffen-Feeling stellst du mit `time`, `hit_at`, `arc`, `reach`, `dmg` und `impact` ein.
-In `ROWS` bestimmst du, wo es im Inventar steht, in `DROP_POOL` ob und ab welcher Stufe es fällt, Truhen stehen in `CHESTS` (`world.gd`) und `REWARD_CHESTS` (`arena.gd`).
-Als Verhalten stehen `lunge`, `pounce`, `ranged` und `roller` zur Wahl.
+Adding a new enemy type: Add an entry to `KINDS` in `scripts/enemy.gd`, place an image in `art/`, and include it in `KIND_TABLE` in `scripts/world.gd`.
 
-## Automatische Tests
+Adding a new item: Add an entry to `DEFS` in `scripts/items.gd`, create a 16 x 16 icon in `art/items/<id>.png`, and, for weapons, add an image in `art/weapons/` (blade pointing upwards, handle at the bottom).
 
-Im Ordner `tests/` liegen Prüfungen, die das Spiel ohne Fenster durchspielen (Grundspiel, Sprint, Dash, alle Gegnerarten, Bosskampf,
-Gebietswechsel, Klang, Lauf-/Sprintbilder, Items). Aufruf zum Beispiel:
+Adding new armor requires three sprite sheets in `art/skins/`: `<id>_idle.png`, `_walk.png`, and `_run.png` (using the same layout as the default appearance). The avatar will automatically wear the new armor.
 
-```
+Weapon behavior can be adjusted using `time`, `hit_at`, `arc`, `reach`, `dmg`, and `impact`.
+
+Use `ROWS` to determine where an item appears in the inventory, and `DROP_POOL` to define whether and from which level onwards it can drop. Chests are configured in `CHESTS` (`world.gd`) and `REWARD_CHESTS` (`arena.gd`).
+
+Available enemy behaviors: `lunge`, `pounce`, `ranged`, and `roller`.
+
+## Automated Tests
+
+The `tests/` folder contains tests that run the game without opening a window. They cover the core game, sprinting, dashing, all enemy types, boss fights, area transitions, audio, walking/running animations, and items.
+
+Example command:
+
+```bash
 godot --headless --fixed-fps 60 --path . res://tests/all_test.tscn
 ```
 
-Die anderen: `map_test` (Karte, Dorf, Erreichbarkeit), `items_test`, `skin_test`, `anim_test`, `soak_test` (eine Minute Zufallseingaben), `dash_test`, `dash_boss_test`, `boss_test`, `area_test`. Am Ende steht „ALLES OK" oder die Liste der Fehler.
-Nach Änderungen an Zahlen oder Skripten ist das ein schneller Sicherheitscheck.
+Other available tests:
 
-## Eigene Grafiken
+- `map_test` (map, village, accessibility)
+- `items_test`
+- `skin_test`
+- `anim_test`
+- `soak_test` (one minute of random inputs)
+- `dash_test`
+- `dash_boss_test`
+- `boss_test`
+- `area_test`
 
-Alle Bilder in `art/` sind Platzhalter, die `tools/make_art.py` per Code zeichnet (benötigt `pip install pillow`).
-Du kannst jede Datei einfach unter gleichem Namen durch eigene Pixelart ersetzen. Bei Figuren und Bäumen liegt der
-Fußpunkt am unteren Bildrand. `player.png` ist ein Streifen mit drei Standbildern (vorn, hinten, seitlich). Für Bewegung gibt es zwei Tabellen mit je drei Zeilen
-(vorn, hinten, seitlich nach rechts; links wird gespiegelt): `player_walk.png` mit 4 Bildern pro Zeile (Gehen) und `player_run.png`
-mit 6 (Sprint). Alle Bilder sind 24 x 32 Pixel groß und stehen auf derselben Grundlinie. Items: `art/items/` (Symbole), `art/weapons/`
-(Waffe beim Schlagen), `art/skins/` (Avatar-Looks der drei Rüstungen), `art/world/` (Häuser, Dorf-Props, Natur, Lager, Ruinen, Eissee, Bodenbilder; erzeugt von `tools/make_world_art.py`), `chest.png` und `chest_frost.png` (je zwei Bilder: zu, offen). `boss.png` mit drei Posen
-(stehen, Pranke erhoben, brüllen), `enemy_hedgehog.png` mit zwei (normal, eingerollt).
+At the end, the test output displays either "ALL OK" or a list of errors.
+
+Running these tests after changing values or scripts is a quick way to check that everything still works.
+
+## Custom Artwork
+
+All images in `art/` are placeholders generated programmatically by `tools/make_art.py` (requires `pip install pillow`).
+
+You can replace any image with your own pixel art by using the same filename.
+
+For characters and trees, the ground contact point is at the bottom edge of the image.
+
+- `player.png` is a sprite strip containing three idle poses (front, back, side).
+- Movement animations use two sprite sheets, each with three rows (front, back, side facing right; left is mirrored):
+  - `player_walk.png`: 4 frames per row (walking).
+  - `player_run.png`: 6 frames per row (sprinting).
+- All character frames are 24 x 32 pixels and share the same baseline.
+- Items are stored in `art/items/` (icons) and `art/weapons/` (attack animations).
+- `art/skins/` contains the avatar appearances for the three armor types.
+- `art/world/` contains houses, village props, nature, camps, ruins, frozen lake assets, and ground textures (generated by `tools/make_world_art.py`).
+- `chest.png` and `chest_frost.png` each contain two frames (closed and open).
+- `boss.png` contains three poses (idle, raised paw, roaring).
+- `enemy_hedgehog.png` contains two poses (normal and curled up).
 
 # ❄️ Frostlicht – Development Roadmap
 
@@ -208,8 +244,7 @@ mit 6 (Sprint). Alle Bilder sind 24 x 32 Pixel groß und stehen auf derselben Gr
 - [x] Music and Sound Effects
 - [x] Main Menu with Settings
 
-## Ready for Release – v0.2
-The following features are finished but have not been uploaded yet. They will be included in a future release once more content is ready.
+## New Update (The Map Update) – v0.2
 
 - [x] Dash Ability
 - [x] Improved Sprint Animation (including Footprints)
@@ -225,7 +260,7 @@ The following features are finished but have not been uploaded yet. They will be
 - [x] **Expanded and More Diverse Map**
   - Larger world with more environmental variety
   - Small Village with 5–6 Houses, including a dedicated Merchant Area
-    
+
 ## In Development
 - [ ] **NPCs**
   - Merchants, Companions, Quest Givers, and more
@@ -282,7 +317,6 @@ The following features are finished but have not been uploaded yet. They will be
 
 *This roadmap is subject to change as development progresses.*
 
-## Lizenzen
+## Licenses
 
-Schrift: Nunito, SIL Open Font License 1.1 (`fonts/OFL.txt`). Grafiken, Musik und Klänge wurden für dieses Projekt
-per Code erzeugt (`tools/`).
+Font: Nunito, SIL Open Font License 1.1 (`fonts/OFL.txt`). All graphics, music, and sound effects were generated programmatically for this project using the tools in `tools/`.
