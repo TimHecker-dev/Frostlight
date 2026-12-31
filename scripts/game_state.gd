@@ -7,6 +7,7 @@ signal xp_changed
 signal level_up(new_level: int)
 signal skills_changed      # Fähigkeit freigeschaltet oder zurückgesetzt
 signal stats_changed       # Max-Leben / Angriff / Verteidigung haben sich geändert
+signal inventory_changed   # Item bekommen oder Ausrüstung gewechselt
 
 const WORLD_ZOOM := 3.0    # Kamera-Zoom (sorgt für den groben Pixel-Look)
 
@@ -60,6 +61,12 @@ var xp := 0
 var skill_points := 0
 var ranks := {"health": 0, "attack": 0, "defence": 0}   # freigeschaltete Stufen je Ast
 
+# Items (siehe items.gd): jedes gibt es nur einmal
+var items: Array[String] = [Items.START_WEAPON]
+var equipped := {"weapon": Items.START_WEAPON, "armor": ""}
+var opened_chests := {}         # Truhen-ID -> true (geöffnete Truhen bleiben offen)
+var drop_pity := 0              # Gegner ohne Beute seit dem letzten Fund (erhöht die Chance)
+
 var ui_font: Font = null
 
 # Zustand, der beim Wechsel zwischen Gebieten (Wald <-> Frosthöhle) erhalten bleibt
@@ -102,11 +109,57 @@ func max_health() -> int:
 
 
 func attack_damage() -> int:
-	return BASE_ATTACK + _bonus("attack")
+	return BASE_ATTACK + _bonus("attack") + int(weapon_def().get("dmg", 0))
 
 
 func defence() -> int:
-	return BASE_DEFENCE + _bonus("defence")
+	return BASE_DEFENCE + _bonus("defence") + int(Items.def(String(equipped["armor"])).get("def", 0))
+
+
+# --------------------------------------------------------------------- Items
+func weapon_def() -> Dictionary:
+	return Items.def(String(equipped["weapon"]))
+
+
+func has_item(id: String) -> bool:
+	return items.has(id)
+
+
+## Legt ein Item in den Rucksack. false = gibt es nicht oder hat man schon.
+## Ist der passende Platz (Waffe/Rüstung) leer, wird es gleich angelegt.
+func add_item(id: String) -> bool:
+	if not Items.DEFS.has(id) or items.has(id):
+		return false
+	items.append(id)
+	var slot := String(Items.def(id)["slot"])
+	if String(equipped[slot]) == "":
+		equipped[slot] = id
+		stats_changed.emit()
+	inventory_changed.emit()
+	return true
+
+
+## Legt ein besessenes Item an. Eine getragene Rüstung zieht man damit wieder aus, eine Waffe bleibt in der Hand.
+func equip(id: String) -> bool:
+	if not items.has(id):
+		return false
+	var slot := String(Items.def(id)["slot"])
+	if String(equipped[slot]) == id:
+		if slot != Items.SLOT_ARMOR:
+			return false
+		equipped[slot] = ""
+	else:
+		equipped[slot] = id
+	stats_changed.emit()
+	inventory_changed.emit()
+	return true
+
+
+## Würfelt die Beute eines besiegten Gegners (leer = nichts). Verwaltet die Durststrecken-Hilfe.
+func roll_loot(kind: String) -> String:
+	var id := Items.roll_drop(kind, level, items, drop_pity)
+	drop_pity = 0 if id != "" else drop_pity + 1
+	return id
 
 
 # --------------------------------------------------------------------- Fähigkeiten
@@ -148,6 +201,13 @@ func new_game() -> void:
 	next_entry = ""
 	for b in BRANCHES:
 		ranks[b] = 0
+	items.clear()
+	items.append(Items.START_WEAPON)
+	equipped = {"weapon": Items.START_WEAPON, "armor": ""}
+	opened_chests = {}
+	drop_pity = 0
+	inventory_changed.emit()
+	stats_changed.emit()
 	Engine.time_scale = 1.0
 	get_tree().paused = false
 
@@ -196,12 +256,14 @@ func _register_inputs() -> void:
 	_action("move_down", [KEY_S, KEY_DOWN], [JOY_BUTTON_DPAD_DOWN], [[JOY_AXIS_LEFT_Y, 1.0]])
 	_action("attack", [KEY_SPACE, KEY_J], [JOY_BUTTON_X, JOY_BUTTON_A], [], true)
 	_action("skill_tree", [KEY_K], [JOY_BUTTON_Y])
+	_action("inventory", [KEY_I], [JOY_BUTTON_BACK])
 	_action("sprint", [KEY_SHIFT], [JOY_BUTTON_RIGHT_SHOULDER, JOY_BUTTON_LEFT_STICK])
 	_action("interact", [KEY_E], [JOY_BUTTON_B])
+	_action("dash", [KEY_CTRL, KEY_Q], [JOY_BUTTON_LEFT_SHOULDER], [], false, true)
 	_action("pause", [KEY_ESCAPE, KEY_P], [JOY_BUTTON_START])
 
 
-func _action(action: String, keys: Array, buttons: Array = [], axes: Array = [], mouse_left := false) -> void:
+func _action(action: String, keys: Array, buttons: Array = [], axes: Array = [], mouse_left := false, mouse_right := false) -> void:
 	if InputMap.has_action(action):
 		return
 	InputMap.add_action(action, 0.3)
@@ -222,3 +284,7 @@ func _action(action: String, keys: Array, buttons: Array = [], axes: Array = [],
 		var mb := InputEventMouseButton.new()
 		mb.button_index = MOUSE_BUTTON_LEFT
 		InputMap.action_add_event(action, mb)
+	if mouse_right:
+		var mr := InputEventMouseButton.new()
+		mr.button_index = MOUSE_BUTTON_RIGHT
+		InputMap.action_add_event(action, mr)

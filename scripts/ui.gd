@@ -29,6 +29,7 @@ var health_bar: ProgressBar
 var health_label: Label
 var xp_bar: ProgressBar
 var stamina_bar: ProgressBar
+var dash_bar: ProgressBar
 var prompt_label: Label
 var boss_box: PanelContainer
 var boss_name_label: Label
@@ -37,6 +38,7 @@ var points_hint: Label
 var rest_label: Label
 var toast_label: Label
 # Fähigkeitenbaum
+var inventory: InventoryPanel
 var skill_dim: ColorRect
 var skill_panel: Panel
 var lines: TreeLines
@@ -80,6 +82,9 @@ func _ready() -> void:
 	add_child(root)
 	_build_hud()
 	_build_skill_tree()
+	inventory = InventoryPanel.new()
+	root.add_child(inventory)
+	inventory.setup(self)
 	_build_pause_menu()
 	_build_death_screen()
 	_build_boss_bar()
@@ -97,6 +102,7 @@ func bind_player(p: Player) -> void:
 	player = p
 	p.health_changed.connect(_on_health_changed)
 	p.stamina_changed.connect(_on_stamina)
+	p.dash_changed.connect(_on_dash)
 	_on_health_changed(p.health, Game.max_health())
 	_on_stamina(p.stamina, Player.STAMINA_MAX)
 
@@ -119,13 +125,19 @@ func show_death() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if death_dim.visible:
 		return
-	if event.is_action_pressed("skill_tree"):
-		if not pause_dim.visible:
+	if event.is_action_pressed("inventory"):
+		if not pause_dim.visible and not skill_dim.visible:
+			inventory.toggle(not inventory.visible)
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("skill_tree"):
+		if not pause_dim.visible and not inventory.visible:
 			_set_skill_tree(not skill_dim.visible)
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("pause"):
 		if skill_dim.visible:
 			_set_skill_tree(false)
+		elif inventory.visible:
+			inventory.toggle(false)
 		else:
 			_set_pause(not pause_dim.visible)
 		get_viewport().set_input_as_handled()
@@ -370,6 +382,10 @@ func _build_hud() -> void:
 	health_bar.add_child(health_label)
 	stamina_bar = _bar(Color(0.45, 0.88, 0.76), Vector2(250, 8))
 	vb.add_child(stamina_bar)
+	dash_bar = _bar(Color(0.85, 0.95, 1.0), Vector2(250, 5))               # Ausweich-Dash: voll = bereit
+	dash_bar.max_value = 1.0
+	dash_bar.value = 1.0
+	vb.add_child(dash_bar)
 	xp_bar = _bar(Color(0.96, 0.78, 0.40), Vector2(250, 8))
 	vb.add_child(xp_bar)
 	points_hint = _label("", 16, GOLD)
@@ -385,7 +401,7 @@ func _build_hud() -> void:
 	rest_label.visible = false
 	root.add_child(rest_label)
 
-	var hint := _label("WASD / Pfeile: Laufen      Shift: Sprinten      Leertaste / J / Linksklick: Zuschlagen      K: Fähigkeiten      E: Betreten      Esc: Pause",
+	var hint := _label("WASD: Laufen      Shift: Sprinten      Strg / Q / Rechtsklick: Ausweichen      Leertaste / J / Linksklick: Zuschlagen      K: Fähigkeiten      I: Inventar      E: Benutzen      Esc: Pause",
 			14, TEXT_DIM, HORIZONTAL_ALIGNMENT_CENTER)
 	hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	hint.offset_top = -34.0
@@ -555,6 +571,14 @@ func _build_death_screen() -> void:
 	respawn_button = _button("Am Lagerfeuer aufwachen", Vector2(320, 52))
 	respawn_button.pressed.connect(_on_respawn_pressed)
 	box.add_child(respawn_button)
+
+
+## Dash-Anzeige: füllt sich während der Pause, leuchtet hell, wenn der Dash bereit ist.
+func _on_dash(ratio: float) -> void:
+	dash_bar.value = ratio
+	var fill := dash_bar.get_theme_stylebox("fill") as StyleBoxFlat
+	if fill != null:
+		fill.bg_color = Color(0.85, 0.95, 1.0) if ratio >= 1.0 else Color(0.38, 0.55, 0.78)
 
 
 ## Ausdauer-Anzeige (wird orange, solange man völlig außer Puste ist).

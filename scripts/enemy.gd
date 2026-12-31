@@ -172,8 +172,20 @@ func _player_alive() -> bool:
 
 
 func _player_safe() -> bool:
-	# Am Lagerfeuer ist der Spieler sicher - Gegner scheuen das Feuer.
-	return _target.global_position.distance_to(_fire_pos) < _fire_radius
+	# Am Lagerfeuer, im Dorf und im Jägerlager ist der Spieler sicher - Gegner scheuen diese Orte.
+	return not _safe_zone_at(_target.global_position).is_empty()
+
+
+## Sicherer Ort an dieser Stelle: das Hauptfeuer oder eine Schutzzone aus der Welt (Gruppe safe_zones). Leer = keiner.
+func _safe_zone_at(p: Vector2) -> Dictionary:
+	if p.distance_to(_fire_pos) < _fire_radius:
+		return {"c": _fire_pos, "r": _fire_radius}
+	for z in get_tree().get_nodes_in_group("safe_zones"):
+		var c := (z as Node2D).global_position
+		var r := float(z.get_meta("radius", 0.0))
+		if p.distance_to(c) < r:
+			return {"c": c, "r": r}
+	return {}
 
 
 func _can_see_player() -> bool:
@@ -204,9 +216,9 @@ func _state_idle(delta: float) -> Vector2:
 		_wander_timer = randf_range(1.2, 3.0)
 		_wander_dir = Vector2.from_angle(randf() * TAU) if randf() < 0.6 else Vector2.ZERO
 	var v := _wander_dir * float(stats["speed"]) * 0.4
-	var from_fire := global_position - _fire_pos
-	if from_fire.length() < _fire_radius:        # raus aus dem Feuerschein
-		v = from_fire.normalized() * float(stats["speed"]) * 0.9
+	var zone := _safe_zone_at(global_position)
+	if not zone.is_empty():                      # raus aus dem Feuerschein bzw. aus dem Dorf
+		v = (global_position - (zone["c"] as Vector2)).normalized() * float(stats["speed"]) * 0.9
 	return v
 
 
@@ -424,6 +436,9 @@ func _die() -> void:
 	remove_from_group("enemies")
 	collision.set_deferred("disabled", true)
 	Game.add_xp(xp_reward)
+	var loot := Game.roll_loot(kind)
+	if loot != "" and get_parent() != null:
+		Pickup.drop(get_parent(), loot, global_position)
 	Fx.text(self, global_position + Vector2(0, -_sprite_h - 12.0), "+%d EP" % xp_reward,
 			Color(1.0, 0.86, 0.42), 20, 1.0)
 	Fx.burst(self, global_position + Vector2(0, -_sprite_h * 0.5), Color(0.8, 0.93, 1.0), 18, 0.6, 80.0)

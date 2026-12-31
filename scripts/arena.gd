@@ -9,6 +9,13 @@ const INSET := 28.0
 const START_POS := Vector2(380, 466)
 const BOSS_POS := Vector2(380, 200)
 const PORTAL_POS := Vector2(380, 522)
+# Eistruhen mit den Frost-Items: tauchen auf, sobald der Winterschläfer besiegt ist.
+const REWARD_CHESTS := [
+	{"id": "cave_armor", "pos": Vector2(150, 112), "item": "armor_frost"},
+	{"id": "cave_sword", "pos": Vector2(268, 94), "item": "sword_frost"},
+	{"id": "cave_axe", "pos": Vector2(492, 94), "item": "axe_frost"},
+	{"id": "cave_hammer", "pos": Vector2(610, 112), "item": "hammer_frost"},
+]
 const PILLARS := [Vector2(200, 330), Vector2(560, 330), Vector2(290, 420), Vector2(470, 420), Vector2(150, 220), Vector2(610, 220)]
 
 @export var layout_seed := 11
@@ -52,6 +59,8 @@ func _ready() -> void:
 	_build_props()
 	_build_portal()
 	_build_boss()
+	if Game.boss_defeated:
+		_spawn_rewards(false)
 	Sound.set_mode("world")
 	if not Game.boss_defeated:
 		ui.announce("Die Frosthöhle ... irgendetwas schläft hier.", Color(0.7, 0.9, 1.0))
@@ -220,6 +229,34 @@ func _on_boss_died(_enemy: Enemy) -> void:
 	player.set_camera_zoom(Game.WORLD_ZOOM, 2.5)
 	ui.announce("Der Winterschläfer schläft wieder ein.   Belohnung: 2 Fähigkeitspunkte!", Color(1.0, 0.86, 0.42))
 	Game.hit_stop(0.2)
+	_reveal_rewards()
+
+
+## Nach dem Sieg tauchen kurz darauf die Eistruhen auf.
+func _reveal_rewards() -> void:
+	var timer := Timer.new()                       # hängt an der Höhle: verlässt man sie vorher, passiert nichts
+	timer.one_shot = true
+	add_child(timer)
+	timer.start(3.2)
+	await timer.timeout
+	_spawn_rewards(true)
+	ui.announce("Im Eis sind vier Truhen aufgetaucht ...", Color(0.7, 0.95, 1.0))
+
+
+func _spawn_rewards(animated: bool) -> void:
+	for c in REWARD_CHESTS:
+		var chest := Chest.new()
+		chest.chest_id = String(c["id"])
+		chest.item_id = String(c["item"])
+		chest.frost = true
+		chest.position = c["pos"]
+		entities.add_child(chest)
+		if animated:
+			chest.scale = Vector2.ONE * 0.1
+			create_tween().tween_property(chest, "scale", Vector2.ONE, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			Fx.burst(self, chest.position + Vector2(0, -10), Color(0.7, 0.95, 1.0), 20, 0.8, 70.0)
+	if animated:
+		Sound.play("unlock")
 
 
 func _on_respawn_requested() -> void:

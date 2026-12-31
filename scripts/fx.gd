@@ -64,13 +64,14 @@ static func burst(from: Node, pos: Vector2, color: Color, amount: int = 12,
 
 
 ## Heller Hieb, der um den Körper (pos) herumschwingt. angle = Schlagrichtung.
-static func slash(from: Node, pos: Vector2, angle: float) -> void:
+static func slash(from: Node, pos: Vector2, angle: float, tint: Color = Color.WHITE) -> void:
 	var s := Sprite2D.new()
 	s.texture = load("res://art/slash.png")
 	s.position = pos
 	s.offset = Vector2(14, 0)               # Drehpunkt liegt am Körper, der Bogen davor
 	s.rotation = angle - 0.6
 	s.scale = Vector2(0.8, 0.8)
+	s.modulate = tint
 	_layer(from).add_child(s)
 	var tw := s.create_tween()
 	tw.set_parallel(true)

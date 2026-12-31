@@ -47,6 +47,7 @@ const SOUNDS := {
 	"ui_close": [["sfx_ui_close"], 0.0, 0.0],
 	"deny": [["sfx_deny"], 0.0, 0.0],
 	"sprint": [["sfx_sprint"], 0.0, 0.05],
+	"dash": [["sfx_dash"], 0.0, 0.05],
 	"tired": [["sfx_tired"], 0.0, 0.03],
 	"throw": [["sfx_throw"], 0.0, 0.05],
 	"snowball": [["sfx_snowball"], 0.0, 0.08],
@@ -61,6 +62,9 @@ const SOUNDS := {
 	"boss_die": [["sfx_boss_die"], 0.0, 0.0],
 	"victory": [["sfx_victory"], 0.0, 0.0],
 	"portal": [["sfx_portal"], 0.0, 0.0],
+	"pickup": [["sfx_pickup"], 0.0, 0.03],
+	"chest": [["sfx_chest"], 0.0, 0.0],
+	"equip": [["sfx_equip"], 0.0, 0.04],
 }
 
 var music_volume := 0.8          # 0..1, im Pause-Menü einstellbar
@@ -390,9 +394,11 @@ func _poll_world() -> void:
 				hostile = true
 				break
 	_hostile_hold = 3.5 if hostile else maxf(0.0, _hostile_hold - 0.25)
-	var fire := tree.get_first_node_in_group("campfire") as Node2D
-	if player != null and fire != null:
-		var dist := player.global_position.distance_to(fire.global_position)
+	var dist := INF
+	if player != null:
+		for fire in tree.get_nodes_in_group("campfire"):
+			dist = minf(dist, player.global_position.distance_to((fire as Node2D).global_position))
+	if player != null and dist < INF:
 		_shelter_target = clampf(1.0 - (dist - 50.0) / 190.0, 0.0, 1.0)
 	else:
 		_shelter_target = 0.0

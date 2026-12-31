@@ -926,6 +926,16 @@ def sfx_sprint():
     return fade_edges(lowpass(buf, 5200), 0.004, 0.05)
 
 
+def sfx_dash():
+    """Schneller, luftiger Ausweichschritt: Wusch plus kurzes Schnee-Schaben."""
+    buf = np.zeros(int(0.28 * SR))
+    place(buf, sweep(0.2, 450, 3400, 91, 0.4), 0.0)
+    place(buf, sfx_step(92), 0.0, 0.5)
+    tt = np.arange(int(0.08 * SR)) / SR
+    place(buf, np.sin(2 * np.pi * np.cumsum(130 - 60 * np.minimum(1.0, tt / 0.07)) / SR) * np.exp(-tt / 0.03) * 0.5, 0.0)
+    return fade_edges(lowpass(buf, 5600), 0.003, 0.06)
+
+
 def sfx_tired():
     n = int(0.9 * SR)
     t = np.arange(n) / SR
@@ -1123,6 +1133,37 @@ def save_ogg(name, x, peak_db=None):
     print(f"  {name}.ogg  {x.shape[-1] / SR:6.1f}s  {os.path.getsize(path) / 1024:6.0f} KB")
 
 
+def sfx_pickup():
+    """Weiches Funkeln: drei helle Glockentöne nach oben."""
+    buf = np.zeros(int(0.9 * SR))
+    place(buf, bell(midi(84), 0.6, 0.55, seed=21), 0.0)
+    place(buf, bell(midi(91), 0.7, 0.5, seed=22), 0.07)
+    place(buf, bell(midi(96), 0.5, 0.2, seed=23), 0.13)
+    return trim_tail(reverb_once(buf, IR_SMALL, 0.25))
+
+
+def sfx_chest():
+    """Holz knarzt, der Riegel springt auf, dann funkelt es."""
+    buf = np.zeros(int(1.6 * SR))
+    place(buf, sweep(0.42, 160, 700, 31, 0.55), 0.0)
+    tt = np.arange(int(0.16 * SR)) / SR
+    place(buf, np.sin(2 * np.pi * np.cumsum(150 - 70 * np.minimum(1.0, tt / 0.1)) / SR) * np.exp(-tt / 0.045) * 0.8, 0.34)
+    for i, m in enumerate((79, 84, 88, 91)):
+        place(buf, bell(midi(m), 1.1, 0.5 - 0.06 * i, seed=40 + i), 0.40 + 0.07 * i)
+    return trim_tail(reverb_once(buf, IR_MED, 0.3))
+
+
+def sfx_equip():
+    """Kurzes Klacken von Metall und Leder beim Anlegen."""
+    buf = np.zeros(int(0.35 * SR))
+    place(buf, fade_edges(bandpass(noise(0.07, 51), 1800, 5200, 2), 0.001, 0.03) * 0.8, 0.0)
+    tt = np.arange(int(0.25 * SR)) / SR
+    place(buf, np.sin(2 * np.pi * 1900 * tt) * np.exp(-tt / 0.035) * 0.35 + np.sin(2 * np.pi * 2870 * tt) * np.exp(-tt / 0.02) * 0.2, 0.02)
+    th = tt[:int(0.1 * SR)]
+    place(buf, np.sin(2 * np.pi * 130 * th) * np.exp(-th / 0.03) * 0.5, 0.0)
+    return fade_edges(lowpass(buf, 6500), 0.002, 0.08)
+
+
 def build_sfx():
     for i, s in enumerate((101, 102, 103)):
         save_wav(f"sfx_step_{'abc'[i]}", sfx_step(s), -13.0)
@@ -1145,6 +1186,7 @@ def build_sfx():
     save_wav("sfx_death", sfx_death(), -5.0)
     save_wav("sfx_respawn", sfx_respawn(), -5.0)
     save_wav("sfx_sprint", sfx_sprint(), -14.0)
+    save_wav("sfx_dash", sfx_dash(), -12.0)
     save_wav("sfx_tired", sfx_tired(), -15.0)
     save_wav("sfx_throw", sfx_throw(), -10.0)
     save_wav("sfx_snowball", sfx_snowball(), -10.0)
@@ -1159,6 +1201,9 @@ def build_sfx():
     save_wav("sfx_boss_die", sfx_boss_die(), -4.0)
     save_wav("sfx_victory", sfx_victory(), -4.0)
     save_wav("sfx_portal", sfx_portal(), -9.0)
+    save_wav("sfx_pickup", sfx_pickup(), -9.0)
+    save_wav("sfx_chest", sfx_chest(), -6.0)
+    save_wav("sfx_equip", sfx_equip(), -10.0)
 
 
 if __name__ == "__main__":
